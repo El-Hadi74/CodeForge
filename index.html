@@ -9,7 +9,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 
     <!-- Fonts & Tailwind CSS -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     
     <script>
@@ -19,10 +19,10 @@
                     colors: {
                         brand: {
                             orange: '#f97316',
-                            glow: '#ff6b00',
-                            dark: '#030712',
-                            card: 'rgba(15, 23, 42, 0.75)',
-                            border: 'rgba(255, 255, 255, 0.1)'
+                            accent: '#ff5500',
+                            dark: '#070913',
+                            surface: '#0f172a',
+                            border: 'rgba(255, 255, 255, 0.08)'
                         }
                     },
                     fontFamily: {
@@ -35,202 +35,685 @@
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #030712;
-            color: #f3f4f6;
+            background-color: #070913;
+            color: #f1f5f9;
             overflow-x: hidden;
-            width: 100%;
         }
 
-        .cyber-grid {
-            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(249, 115, 22, 0.12) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+                linear-gradient(to bottom, rgba(7, 9, 19, 0.7), #070913);
         }
 
-        .card-glow:hover {
-            box-shadow: 0 0 25px 2px rgba(249, 115, 22, 0.2);
-            border-color: rgba(249, 115, 22, 0.7);
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(249, 115, 22, 0.5);
+            box-shadow: 0 15px 35px -10px rgba(249, 115, 22, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
         }
     </style>
 </head>
-<body class="bg-brand-dark text-gray-100 antialiased cyber-grid relative min-h-screen">
+<body class="bg-mesh min-h-screen text-slate-100 antialiased selection:bg-brand-orange selection:text-white">
 
-    <!-- Glowing Background effects -->
-    <div class="absolute top-0 right-0 w-72 h-72 md:w-96 md:h-96 bg-brand-orange/15 rounded-full blur-[100px] md:blur-[140px] pointer-events-none -z-10"></div>
-    <div class="absolute top-1/3 left-0 w-60 h-60 md:w-80 md:h-80 bg-sky-500/10 rounded-full blur-[90px] md:blur-[130px] pointer-events-none -z-10"></div>
+    <!-- Ambient Glow Backgrounds -->
+    <div class="fixed top-0 right-1/4 w-[500px] h-[500px] bg-brand-orange/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 left-10 w-[400px] h-[400px] bg-sky-500/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-brand-dark/90 backdrop-blur-xl border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
+    <header class="sticky top-4 z-50 max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="glass-panel rounded-2xl px-5 py-3.5 flex justify-between items-center shadow-2xl">
             
-            <!-- Logo -->
-            <div class="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-1">
-                <span class="text-white">Code</span><span class="text-brand-orange">Forge</span>
-                <span class="text-sky-400 font-mono text-base sm:text-xl">&lt;/&gt;</span>
-            </div>
+            <a href="#" class="text-2xl font-black tracking-tight flex items-center gap-1 group">
+                <span class="text-white group-hover:text-brand-orange transition">Code</span><span class="text-brand-orange">Forge</span>
+                <span class="text-sky-400 font-mono text-xl">&lt;/&gt;</span>
+            </a>
             
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex gap-8 text-sm font-bold text-gray-300">
-                <a href="#courses" class="hover:text-brand-orange transition">المسارات</a>
-                <a href="#why" class="hover:text-brand-orange transition">لماذا فورج؟</a>
-                <a href="#register" class="hover:text-brand-orange transition">حجز مقعد</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
+                <a href="#tracks" class="hover:text-brand-orange transition">المسارات والكورسات</a>
+                <a href="#features" class="hover:text-brand-orange transition">مميزات الأكاديمية</a>
+                <a href="#register" class="hover:text-brand-orange transition">احجز مقعدك</a>
             </nav>
 
-            <!-- Action Buttons -->
-            <div class="flex gap-2 sm:gap-3 items-center">
-                <a href="https://wa.me/?text=%D8%A3%D9%87%D9%84%D8%A3%D9%8B%20CodeForge%20%D8%AD%D8%A7%D8%A2%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF" 
-                   target="_blank" 
-                   class="hidden lg:flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
-                   💬 استفسار سريع
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/" target="_blank" class="hidden sm:flex items-center gap-2 text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500 hover:text-white border border-emerald-500/20 px-4 py-2 rounded-xl text-xs font-bold transition duration-300">
+                    <span>واتساب</span>
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
                 </a>
-                <a href="#register" class="bg-gradient-to-r from-brand-orange to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-extrabold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-orange-500/20 transition active:scale-95">
-                    احجز الآن 🚀
+                <a href="#register" class="bg-gradient-to-r from-brand-orange to-brand-accent hover:shadow-lg hover:shadow-brand-orange/30 text-white font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm transition duration-300">
+                    التسجيل المباشر
                 </a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 text-center relative">
-        
-        <div class="inline-flex items-center gap-2 bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-xs font-bold px-3.5 py-1.5 rounded-full mb-6">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 text-center relative">
+        <div class="inline-flex items-center gap-2 glass-panel px-4 py-1.5 rounded-full text-brand-orange text-xs font-bold mb-8 shadow-inner">
             <span class="w-2 h-2 rounded-full bg-brand-orange animate-ping"></span>
-            باب التسجيل مفتوح للدفعة الجديدة | أوفلاين
+            انضم للدفعة القادمة • متوفر (أونلاين & أوفلاين)
         </div>
-        
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black leading-tight sm:leading-tight mb-4 sm:mb-6 tracking-tight">
-            اصقل مهاراتك البرمجية وابنِ <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;"> مشاريعك بيدك مع <br class="hidden sm:inline">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
-           <hr style="opacity: 0%;">
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black leading-tight sm:leading-tight mb-6 tracking-tight">
+            ابنِ مهارات المستقـبل مع <br>
             <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-400 to-sky-400">CodeForge Academy</span>
         </h1>
-        
-        <p class="text-gray-400 text-sm sm:text-lg max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-            تدريب عملي 100% داخل قاعات مجهزة لتأهيلك لسوق العمل وبناء بورتفوليو قوي ومباشرة من الصفر.
+
+        <p class="text-slate-400 text-sm sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+            وجهتك الأولى لاحتراف تخصصات البرمجة الحديثة والأمن السيبراني، بالإضافة إلى كورس لغات حماسي وشامل للحصول على الفرص الدولية.
         </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#tracks" class="bg-gradient-to-r from-brand-orange to-brand-accent hover:scale-105 text-white font-black px-8 py-4 rounded-xl text-sm sm:text-base shadow-xl shadow-brand-orange/20 transition duration-300">
+                استكشف الكورسات والأسعار ⚡
+            </a>
+            <a href="#register" class="glass-panel hover:bg-white/10 text-white font-bold px-8 py-4 rounded-xl text-sm sm:text-base transition duration-300">
+                احجز مكانك الآن
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16">
+            <div class="glass-card p-5 rounded-2xl text-center">
+                <div class="text-3xl font-black text-brand-orange mb-1">100%</div>
+                <div class="text-xs text-slate-400 font-semibold">تطبيق عملي ومشاريع</div>
+            </div>
+            <div class="glass-card p-5 rounded-2xl text-center">
+                <div class="text-3xl font-black text-sky-400 mb-1">أونلاين & أوفلاين</div>
+                <div class="text-xs text-slate-400 font-semibold">مرونة في الحضور والتعلم</div>
+            </div>
+            <div class="glass-card p-5 rounded-2xl text-center">
+                <div class="text-3xl font-black text-emerald-400 mb-1">+20</div>
+                <div class="text-xs text-slate-400 font-semibold">تخصص ودورة مجهزة</div>
+            </div>
+            <div class="glass-card p-5 rounded-2xl text-center">
+                <div class="text-3xl font-black text-purple-400 mb-1">شهادات</div>
+                <div class="text-xs text-slate-400 font-semibold">معتمدة للتخرج</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="glass-panel rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+            <div class="max-w-xl mb-10">
+                <h2 class="text-2xl sm:text-4xl font-black mb-3">لماذا تختار كود فورج؟</h2>
+                <p class="text-slate-400 text-sm sm:text-base">نوفر لك تجربة تعليمية فريدة تحاكي بيئات العمل العالمية.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-900/60 border border-brand-border p-6 rounded-2xl hover:border-brand-orange/50 transition duration-300">
+                    <div class="w-12 h-12 bg-brand-orange/10 text-brand-orange rounded-xl flex items-center justify-center text-2xl font-bold mb-4">💻</div>
+                    <h3 class="text-lg font-bold mb-2 text-white">حضور أونلاين أو أوفلاين</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">اختر طريقة التعلم المناسبة لك، سواء في قاعات الأكاديمية أو بفاعلية عبر شبكة الإنترنت.</p>
+                </div>
+                <div class="bg-slate-900/60 border border-brand-border p-6 rounded-2xl hover:border-brand-orange/50 transition duration-300">
+                    <div class="w-12 h-12 bg-sky-500/10 text-sky-400 rounded-xl flex items-center justify-center text-2xl font-bold mb-4">🚀</div>
+                    <h3 class="text-lg font-bold mb-2 text-white">بناء ملف أعمال سريعة</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">تخرج مع مشاريع حقيقية ترفعها على GitHub للبورتفوليو الخاص بك مباشرة.</p>
+                </div>
+                <div class="bg-slate-900/60 border border-brand-border p-6 rounded-2xl hover:border-brand-orange/50 transition duration-300">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-2xl font-bold mb-4">🎯</div>
+                    <h3 class="text-lg font-bold mb-2 text-white">أسعار وخطط مرنة</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">خطط تكلفة واضحة تناسب الجميع مع توفير كلي ورسوم ثابتة بدون اشتراكات خفية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filterable Tracks & Courses -->
+    <section id="tracks" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         
-        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 w-full sm:w-auto px-4">
-            <a href="#register" class="w-full sm:w-auto bg-gradient-to-r from-brand-orange to-amber-600 text-white font-black px-8 py-3.5 rounded-xl text-base shadow-xl shadow-orange-500/25 transition">
-                انضم للدفعة الجديدة ⚡
-            </a>
-            <a href="#courses" class="w-full sm:w-auto bg-slate-900/80 border border-brand-border text-white font-bold px-8 py-3.5 rounded-xl text-base transition">
-                استعرض الكورسات
-            </a>
+        <div class="text-center mb-10">
+            <h2 class="text-3xl sm:text-5xl font-black mb-4">الدليل الكامل للكورسات والدبلومات</h2>
+            <p class="text-slate-400 text-sm sm:text-base">استعرض مسارات البرمجة، الأمن السيبراني، ودورات اللغات الحماسية</p>
+
+            <div class="inline-flex p-1.5 glass-panel rounded-2xl mt-8 max-w-full overflow-x-auto">
+                <button id="tab-all" onclick="filterCourses('all')" class="px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition duration-300 bg-brand-orange text-white">
+                    🌐 الكل
+                </button>
+                <button id="tab-tech" onclick="filterCourses('tech')" class="px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition duration-300 text-slate-400 hover:text-white">
+                    💻 البرمجة والتكنولوجيا
+                </button>
+                <button id="tab-cyber" onclick="filterCourses('cyber')" class="px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition duration-300 text-slate-400 hover:text-white">
+                    🛡️ الأمن السيبراني
+                </button>
+                <button id="tab-lang" onclick="filterCourses('lang')" class="px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition duration-300 text-slate-400 hover:text-white">
+                    🗣️ اللغات الأجنبية (500ج شامل)
+                </button>
+            </div>
         </div>
 
-        <!-- Live Stats Grid (Fully Responsive) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto mt-10 sm:mt-16 p-4 sm:p-6 bg-slate-900/60 border border-brand-border rounded-2xl backdrop-blur-xl">
-            <div class="p-2 border-b sm:border-b-0 sm:border-l border-brand-border/50 pb-4 sm:pb-2">
-                <div class="text-3xl sm:text-4xl font-black text-brand-orange mb-1">100%</div>
-                <div class="text-xs sm:text-sm font-bold text-gray-300">تطبيق عملي بايدك</div>
-            </div>
-            <div class="p-2 border-b sm:border-b-0 sm:border-l border-brand-border/50 pb-4 sm:pb-2">
-                <div class="text-3xl sm:text-4xl font-black text-sky-400 mb-1">+10</div>
-                <div class="text-xs sm:text-sm font-bold text-gray-300">مشاريع للملف الشخصي</div>
-            </div>
-            <div class="p-2">
-                <div class="text-3xl sm:text-4xl font-black text-emerald-400 mb-1">أوفلاين</div>
-                <div class="text-xs sm:text-sm font-bold text-gray-300">توجيه ومتابعة مباشرة</div>
-            </div>
-        </div>
-    </section>
+        <!-- Course Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <!-- Why Us Section -->
-    <section id="why" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <div class="text-center mb-8 sm:mb-12">
-            <h2 class="text-2xl sm:text-4xl font-black mb-2 sm:mb-3">لماذا يختار الطلاب CodeForge؟</h2>
-            <p class="text-gray-400 text-xs sm:text-base">تجربة تعليمية هدفها بناء مهارة حقيقية وسوق عمل</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-            <div class="bg-slate-900/50 border border-brand-border p-6 rounded-2xl">
-                <div class="text-3xl sm:text-4xl mb-3">🖥️</div>
-                <h3 class="text-lg sm:text-xl font-bold mb-2">بيئة عمل حقيقية</h3>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">تتدرب داخل قاعات مجهزة بالكامل وتعيش تجربة المطورين في الشركات خطوة بخطوة.</p>
-            </div>
-            <div class="bg-slate-900/50 border border-brand-border p-6 rounded-2xl">
-                <div class="text-3xl sm:text-4xl mb-3">🚀</div>
-                <h3 class="text-lg sm:text-xl font-bold mb-2">بناء بورتفوليو قوي</h3>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">تخرج من الكورس وفي جيبك مجموعة مشاريع حقيقية مرفوعة أونلاين تعرضها بثقة.</p>
-            </div>
-            <div class="bg-slate-900/50 border border-brand-border p-6 rounded-2xl">
-                <div class="text-3xl sm:text-4xl mb-3">🎯</div>
-                <h3 class="text-lg sm:text-xl font-bold mb-2">من الصفر حتى الاحتراف</h3>
-                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">لا نحتاج لخبرة سابقة، نبدأ معك من أول المنطق البرمجي وحتى أعقد المفاهيم.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Courses Section -->
-    <section id="courses" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <div class="text-center mb-8 sm:mb-14">
-            <h2 class="text-2xl sm:text-4xl font-black mb-2 sm:mb-3">المسارات التدريبية المتاحة</h2>
-            <p class="text-gray-400 text-xs sm:text-base">اختر المسار المناسب لمستواك وسجل بياناتك لحجز مقعدك</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            
-            <!-- Card 1 -->
-            <div class="bg-slate-900/80 border-2 border-brand-orange p-6 sm:p-8 rounded-3xl flex flex-col justify-between relative card-glow">
-                <span class="absolute -top-3.5 right-6 bg-gradient-to-r from-brand-orange to-amber-500 text-white text-[10px] sm:text-xs font-black px-3 py-1 rounded-full shadow-lg">الأكثر طلباً 🔥</span>
+            <!-- Cyber Security Card -->
+            <div class="course-card cyber glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative border-2 border-red-500/30">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-black mb-2 sm:mb-3 mt-2 sm:mt-0">دبلومة Front-End الشاملة</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm mb-6">المسار الأقوى لاحتراف تصميم وبناء واجهات المواقع التفاعلية من الصفر.</p>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 mb-8">
-                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> HTML5 & CSS3 الحديثة</li>
-                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Responsive Web Design</li>
-                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> JavaScript (ES6+) من الصفر</li>
-                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> بناء مشاريع واقعية للملف الشخصي</li>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-red-500/20 text-red-400 text-[10px] font-black px-3 py-1 rounded-full border border-red-500/30">الأعلى طلباً 🛡️</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">دبلومة الأمن السيبراني | Cyber Security</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">احترف اختبار الاختراق الأخلاقي، الحماية الرقمية، وإدارة الشبكات الأمنية بالكامل.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Network Security & Ethical Hacking</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Linux Tools & Penetration Testing</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Vulnerability Assessment & SOC</li>
                     </ul>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-black text-white mb-4">500 ج.م <span class="text-xs text-gray-400 font-normal">/ شهرياً (3 شهور)</span></div>
-                    <a href="#register" onclick="setCourse('دبلومة Front-End الشاملة')" class="block text-center bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition text-sm">اختيار هذا المسار</a>
+                    <div class="bg-slate-900/80 p-3.5 rounded-2xl mb-4 border border-white/5">
+                        <div class="text-xs text-slate-400 font-bold">خطة الاستثمار:</div>
+                        <div class="text-xl font-black text-white">3,500 ج.م <span class="text-xs font-normal text-slate-400">/ شهرياً</span></div>
+                        <div class="text-xs text-amber-400 font-extrabold mt-0.5">أو 10,000 ج.م إجمالي الدبلومة بالكامل</div>
+                    </div>
+                    <a href="#register" onclick="selectCourse('دبلومة الأمن السيبراني Cyber Security')" class="block text-center bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold py-3 rounded-xl text-xs transition shadow-lg">اختيار المسار</a>
                 </div>
             </div>
 
-            <!-- Card 2 -->
-            <div class="bg-slate-900/80 border border-brand-border p-6 sm:p-8 rounded-3xl flex flex-col justify-between card-glow">
+            <!-- Front-End -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-black mb-2 sm:mb-3">أساسيات البرمجة للمدارس</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm mb-6">مخصص لطلاب الثانوية والبكالوريا للتمكن من التفكير المنطقي والتميز.</p>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 mb-8">
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> مبادئ التفكير المنطقي والخوارزميات</li>
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> أساسيات بناء صفحات الويب</li>
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> تطبيقات عمليّة ومباشرة</li>
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> ضمان التفوق والتميز الأكاديمي</li>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-brand-orange/20 text-brand-orange text-[10px] font-black px-3 py-1 rounded-full border border-brand-orange/30">شائع 🔥</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">دبلومة Front-End الشاملة</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">احترف تصميم وتطوير واجهات المستخدم التفاعلية باستخدام أحدث التقنيات.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> HTML5 & CSS3 & Responsive Design</li>
+                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> JavaScript (ES6+) & Web Frameworks</li>
+                        <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> بناء بورتفوليو مشاريع حقيقية</li>
                     </ul>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-black text-white mb-4">400 ج.م <span class="text-xs text-gray-400 font-normal">/ شهرياً</span></div>
-                    <a href="#register" onclick="setCourse('أساسيات البرمجة للمدارس')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition text-sm">اختيار هذا المسار</a>
+                    <div class="text-2xl font-black text-white mb-4">500 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('دبلومة Front-End الشاملة')" class="block text-center bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
                 </div>
             </div>
 
-            <!-- Card 3 -->
-            <div class="bg-slate-900/80 border border-brand-border p-6 sm:p-8 rounded-3xl flex flex-col justify-between card-glow">
+            <!-- Back-End Development -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-black mb-2 sm:mb-3">JavaScript & Web Apps</h3>
-                    <p class="text-gray-400 text-xs sm:text-sm mb-6">دورة مكثفة ومتقدمة لبناء تطبيقات ويب تفاعلية ومعقدة.</p>
-                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 mb-8">
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> DOM Manipulation & APIs</li>
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Async JavaScript & Fetch</li>
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Clean Code Practices</li>
-                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> بناء تطبيقات متكاملة كاملاً</li>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-500/20 text-sky-400 text-[10px] font-black px-3 py-1 rounded-full border border-sky-500/30">تطوير الخلفيات ⚙️</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس Back-End Development</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">بناء خوادم الويب وتطوير الـ APIs وإدارة البيانات المتقدمة.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Node.js / Express Architecture</li>
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> RESTful APIs & Authentication</li>
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Database Integration</li>
                     </ul>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-black text-white mb-4">600 ج.م <span class="text-xs text-gray-400 font-normal">/ شهرياً</span></div>
-                    <a href="#register" onclick="setCourse('JavaScript & Web Apps')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition text-sm">اختيار هذا المسار</a>
+                    <div class="text-2xl font-black text-white mb-4">600 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('كورس Back-End Development')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-amber-500/20 text-amber-400 text-[10px] font-black px-3 py-1 rounded-full border border-amber-500/30">برمجة وبايثون 🐍</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس Python الشامل</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">تعلم بايثون من التأسيس وحتى بناء الأتمتة والمشاريع البرمجية.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Python Core & OOP Concepts</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Automation Scripts & Tools</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Data Handling Basics</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-white mb-4">500 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('كورس Python الشامل')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
+                </div>
+            </div>
+
+            <!-- Android App Developer -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-black px-3 py-1 rounded-full border border-emerald-500/30">تطبيقات جوال 📱</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">Android App Developer</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">تصميم وتطوير تطبيقات الأندرويد الاحترافية ونشرها.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Android Studio & Kotlin</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Modern UI Component</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> API Integration & DB</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-white mb-4">600 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('كورس Android App Developer')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
+                </div>
+            </div>
+
+            <!-- SQL & Databases -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-indigo-500/20 text-indigo-400 text-[10px] font-black px-3 py-1 rounded-full border border-indigo-500/30">قواعد بيانات 🗄️</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس SQL & Databases</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">احترف تصميم وتنظيم واكتشاف الاستعلامات المعقدة في قواعد البيانات.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> Relational Databases (MySQL/PostgreSQL)</li>
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> Complex Queries & Optimization</li>
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> DB Architecture</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-white mb-4">450 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('كورس SQL & Databases')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
+                </div>
+            </div>
+
+            <!-- JavaScript & Web Apps -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-yellow-500/20 text-yellow-400 text-[10px] font-black px-3 py-1 rounded-full border border-yellow-500/30">تطبيقات ويب ⚡</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">JavaScript & Web Apps</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">دورة مكثفة لبناء البرمجيات المتقدمة وتطبيقات الويب السريعة.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-yellow-400 font-bold">✓</span> DOM & Event Handling</li>
+                        <li class="flex items-center gap-2"><span class="text-yellow-400 font-bold">✓</span> Async JS & Fetch APIs</li>
+                        <li class="flex items-center gap-2"><span class="text-yellow-400 font-bold">✓</span> Clean Code Standards</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-white mb-4">600 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('JavaScript & Web Apps')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
+                </div>
+            </div>
+
+            <!-- البرمجة للمدارس -->
+            <div class="course-card tech glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-teal-500/20 text-teal-400 text-[10px] font-black px-3 py-1 rounded-full border border-teal-500/30">ناشئين ومدارس 🎓</span>
+                        <span class="text-emerald-400 font-mono text-xs font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white mb-2">أساسيات البرمجة للمدارس</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">دورة مخصصة لبناء التفكير المنطقي والتميز الأكاديمي لطلاب الثانوية.</p>
+                    <ul class="space-y-2 mb-8 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-teal-400 font-bold">✓</span> Logic & Problem Solving</li>
+                        <li class="flex items-center gap-2"><span class="text-teal-400 font-bold">✓</span> Web Fundamentals</li>
+                        <li class="flex items-center gap-2"><span class="text-teal-400 font-bold">✓</span> تطبيقات عملية ممتعة</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="text-2xl font-black text-white mb-4">400 ج.م <span class="text-xs text-slate-400 font-normal">/ شهرياً</span></div>
+                    <a href="#register" onclick="selectCourse('أساسيات البرمجة للمدارس')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition">اختيار المسار</a>
+                </div>
+            </div>
+
+
+            <!-- =======================
+                 LANGUAGE COURSES (NEW VIBRANT CARDS)
+            ======================== -->
+
+            <!-- English -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇬🇧</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-indigo-500/20 text-indigo-300 text-[10px] font-black px-3 py-1 rounded-full border border-indigo-500/30">English Pro 🇬🇧</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-brand-orange mb-1">Hello! Welcome aboard</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الإنجليزية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">احتراف المحادثة العامة ومقابلات العمل والتواصل بثقة مع الأجانب.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> Speaking & Fluency Drills</li>
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> Business & Job Interviews</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الإنجليزية')" class="block text-center bg-gradient-to-r from-indigo-600 to-sky-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة الإنجليزية</a>
+                </div>
+            </div>
+
+            <!-- German -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇩🇪</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-amber-500/20 text-amber-300 text-[10px] font-black px-3 py-1 rounded-full border border-amber-500/30">Deutsch 🇩🇪</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-amber-400 mb-1">Guten Tag! Sprechen Sie Deutsch?</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الألمانية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تأسيس شامل ونطق صحيح للراغبين في السفر والعمل بدول أوروبا.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Grundstufe (A1 - A2) Foundation</li>
+                        <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Daily Conversation & Grammar</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الألمانية')" class="block text-center bg-gradient-to-r from-amber-600 to-orange-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة الألمانية</a>
+                </div>
+            </div>
+
+            <!-- French -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇫🇷</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-blue-500/20 text-blue-300 text-[10px] font-black px-3 py-1 rounded-full border border-blue-500/30">Français 🇫🇷</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-sky-400 mb-1">Bonjour! Bienvenue à tous</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الفرنسية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تعلم لغة الأناقة والإنتاجات العالمية مع التركيز على النطق السليم.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Phonétique & Expression Orale</li>
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Vocabulary & Practical Scenarios</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الفرنسية')" class="block text-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة الفرنسية</a>
+                </div>
+            </div>
+
+            <!-- Spanish -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇪🇸</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-red-500/20 text-red-300 text-[10px] font-black px-3 py-1 rounded-full border border-red-500/30">Español 🇪🇸</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-red-400 mb-1">¡Hola! ¿Cómo estás?</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الإسبانية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تعلم واحدة من أكثر اللغات انتشاراً وشعبية في العالم وسهولة في التعلم.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Conversation & Sentence Structure</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Hispanic Culture & Dialects</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الإسبانية')" class="block text-center bg-gradient-to-r from-red-600 to-yellow-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة الإسبانية</a>
+                </div>
+            </div>
+
+            <!-- Italian -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇮🇹</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-black px-3 py-1 rounded-full border border-emerald-500/30">Italiano 🇮🇹</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-emerald-400 mb-1">Ciao! Benvenuto amico</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الإيطالية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">إتقان المحادثات الإيطالية والقواعد بأسلوب سلس وتفاعلي ممتع.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Italian Grammar & Vocabulary</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Real Interactive Dialogues</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الإيطالية')" class="block text-center bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة الإيطالية</a>
+                </div>
+            </div>
+
+            <!-- Russian -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇷🇺</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-sky-500/20 text-sky-300 text-[10px] font-black px-3 py-1 rounded-full border border-sky-500/30">Русский 🇷🇺</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-sky-400 mb-1">Привет! Как дела?</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الروسية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">دراسة الحروف الكيريلية والقواعد الروسية والتواصل الفعال من الصفر.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Cyrillic Alphabet Mastery</li>
+                        <li class="flex items-center gap-2"><span class="text-sky-400 font-bold">✓</span> Practical Russian Speech</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الروسية')" class="block text-center bg-gradient-to-r from-sky-600 to-blue-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة الروسية</a>
+                </div>
+            </div>
+
+            <!-- Turkish -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇹🇷</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-red-500/20 text-red-300 text-[10px] font-black px-3 py-1 rounded-full border border-red-500/30">Türkçe 🇹🇷</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-red-400 mb-1">Merhaba! Hoş geldiniz</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة التركية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">دورة ممتازة لإتقان المحادثة اليومية واللغة الرسمية بكل بساطة.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Turkish Grammar & Suffixes</li>
+                        <li class="flex items-center gap-2"><span class="text-red-400 font-bold">✓</span> Everyday Life Vocabulary</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة التركية')" class="block text-center bg-gradient-to-r from-red-600 to-rose-600 hover:opacity-90 text-white font-bold py-3 rounded-xl text-xs transition shadow-md">احجز اللغة التركية</a>
+                </div>
+            </div>
+
+            <!-- Czech -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇨🇿</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-indigo-500/20 text-indigo-300 text-[10px] font-black px-3 py-1 rounded-full border border-indigo-500/30">Čeština 🇨🇿</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-indigo-400 mb-1">Ahoj! Jak se máš?</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة التشيكية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تأسيس متكامل في المفردات والمحادثة للغة التشيكية من البداية.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> Essential Czech Vocabulary</li>
+                        <li class="flex items-center gap-2"><span class="text-indigo-400 font-bold">✓</span> Pronunciation & Basic Rules</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة التشيكية')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition border border-white/10">احجز اللغة التشيكية</a>
+                </div>
+            </div>
+
+            <!-- Polish -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇵🇱</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-rose-500/20 text-rose-300 text-[10px] font-black px-3 py-1 rounded-full border border-rose-500/30">Polski 🇵🇱</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-rose-400 mb-1">Cześć! Dzień dobry</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة البولندية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تعلم مهارات اللغة البولندية بأسلوب تطبيقي ميسر وبدون تعقيد.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-rose-400 font-bold">✓</span> Practical Polish Basics</li>
+                        <li class="flex items-center gap-2"><span class="text-rose-400 font-bold">✓</span> Speaking & Listening Practices</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة البولندية')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition border border-white/10">احجز اللغة البولندية</a>
+                </div>
+            </div>
+
+            <!-- Greek -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇬🇷</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-cyan-500/20 text-cyan-300 text-[10px] font-black px-3 py-1 rounded-full border border-cyan-500/30">Ελληνικά 🇬🇷</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-cyan-400 mb-1">Γειά σου! Χαίρετε</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة اليونانية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">دراسة الحروف والقواعد والمحادثات اليونانية الأساسية.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span> Greek Alphabet & Sounds</li>
+                        <li class="flex items-center gap-2"><span class="text-cyan-400 font-bold">✓</span> Everyday Conversations</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة اليونانية')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition border border-white/10">احجز اللغة اليونانية</a>
+                </div>
+            </div>
+
+            <!-- Hebrew -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">📜</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-yellow-500/20 text-yellow-300 text-[10px] font-black px-3 py-1 rounded-full border border-yellow-500/30">עברית 📜</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-yellow-400 mb-1">שלום! ברוכים הבאים</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة العبرية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تأسيس محادثة وقراءة وكتابة مهارية وبشكل مبسط جداً.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-yellow-400 font-bold">✓</span> Reading & Writing Foundation</li>
+                        <li class="flex items-center gap-2"><span class="text-yellow-400 font-bold">✓</span> Conversational Basics</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة العبرية')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition border border-white/10">احجز اللغة العبرية</a>
+                </div>
+            </div>
+
+            <!-- Persian -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇮🇷</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-black px-3 py-1 rounded-full border border-emerald-500/30">فارسی 🇮🇷</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-emerald-400 mb-1">سلام! خوش آمدید</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة الفارسية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">قواعد وتطبيقات محادثة متميزة وسريعة التعلم في اللغة الفارسية.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Persian Grammar & Vocabulary</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Practical Speech Drills</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة الفارسية')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition border border-white/10">احجز اللغة الفارسية</a>
+                </div>
+            </div>
+
+            <!-- Thai -->
+            <div class="course-card lang glass-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
+                <div class="absolute -top-4 -left-4 text-7xl opacity-20 pointer-events-none group-hover:scale-125 transition duration-500">🇹🇭</div>
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-purple-500/20 text-purple-300 text-[10px] font-black px-3 py-1 rounded-full border border-purple-500/30">ไทย 🇹🇭</span>
+                        <span class="text-emerald-400 font-mono text-[10px] font-bold">ONLINE & OFFLINE</span>
+                    </div>
+                    <div class="text-xs font-mono font-bold text-purple-400 mb-1">สวัสดี! Sawatdee</div>
+                    <h3 class="text-xl font-black text-white mb-2">كورس اللغة التايلاندية</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-5">تعلم النطق والمفردات والعبارات التايلاندية الشائعة.</p>
+                    <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
+                        <li class="flex items-center gap-2"><span class="text-purple-400 font-bold">✓</span> Basic Tones & Pronunciation</li>
+                        <li class="flex items-center gap-2"><span class="text-purple-400 font-bold">✓</span> Common Phrases & Expressions</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1 mb-4">
+                        <span class="text-2xl font-black text-emerald-400">500 ج.م</span>
+                        <span class="text-[11px] text-amber-400 font-bold">إجمالي الكورس بالكامل ⚡</span>
+                    </div>
+                    <a href="#register" onclick="selectCourse('كورس اللغة التايلاندية')" class="block text-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs transition border border-white/10">احجز اللغة التايلاندية</a>
                 </div>
             </div>
 
@@ -238,59 +721,122 @@
     </section>
 
     <!-- Registration Section -->
-    <section id="register" class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <div class="bg-slate-900/90 border border-brand-border p-6 sm:p-10 rounded-3xl shadow-2xl relative">
-            <h2 class="text-2xl sm:text-3xl font-black text-center mb-1.5">استمارة الحجز المباشر</h2>
-            <p class="text-gray-400 text-center text-xs sm:text-sm mb-6 sm:mb-8">املي بياناتك وسيتم التواصل معك فوراً لتأكيد الحجز</p>
+    <section id="register" class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+        <div class="glass-panel rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-brand-orange/20">
+            <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-r from-brand-orange via-amber-400 to-sky-400"></div>
+            
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h2 class="text-3xl font-black mb-2 text-white">استمارة الحجز والتسجيل</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">اختر الكورس ونوع الحضور وسنقوم بالتواصل معك فوراً لتأكيد التفاصيل.</p>
+            </div>
 
-            <form action="https://formspree.io/f/mpqvkrpe" method="POST" class="space-y-4 sm:space-y-5">
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold mb-1.5 text-gray-200">اختر الكورس المطلوب:</label>
-                    <select id="courseSelect" name="course" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-orange transition" required>
-                        <option value="دبلومة Front-End الشاملة">دبلومة Front-End الشاملة (500 ج/شهر)</option>
-                        <option value="أساسيات البرمجة للمدارس">أساسيات البرمجة للمدارس (400 ج/شهر)</option>
-                        <option value="JavaScript & Web Apps">JavaScript & Web Apps (600 ج/شهر)</option>
-                    </select>
+            <form action="https://formspree.io/f/mpqvkrpe" method="POST" class="space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold mb-2 text-slate-300">الكورس أو المسار المطلوب:</label>
+                        <select id="courseSelect" name="course" class="w-full bg-slate-900/90 border border-brand-border rounded-xl px-4 py-3.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-orange transition" required>
+                            <optgroup label="🛡️ الأمن السيبراني">
+                                <option value="دبلومة الأمن السيبراني Cyber Security">دبلومة الأمن السيبراني (3,500ج/شهر أو 10,000ج إجمالي)</option>
+                            </optgroup>
+                            <optgroup label="💻 البرمجة والتكنولوجيا">
+                                <option value="دبلومة Front-End الشاملة">دبلومة Front-End الشاملة (500 ج/شهر)</option>
+                                <option value="كورس Back-End Development">كورس Back-End Development (600 ج/شهر)</option>
+                                <option value="كورس Python الشامل">كورس بايثون Python الشامل (500 ج/شهر)</option>
+                                <option value="كورس Android App Developer">كورس مطور أندرويد Android Developer (600 ج/شهر)</option>
+                                <option value="كورس SQL & Databases">كورس قواعد البيانات SQL & Databases (450 ج/شهر)</option>
+                                <option value="JavaScript & Web Apps">JavaScript & Web Apps (600 ج/شهر)</option>
+                                <option value="أساسيات البرمجة للمدارس">أساسيات البرمجة للمدارس (400 ج/شهر)</option>
+                            </optgroup>
+                            <optgroup label="🗣️ كورس اللغات الأجنبية (500 ج.م إجمالي بالكامل)">
+                                <option value="كورس اللغة الإنجليزية">كورس اللغة الإنجليزية (500ج شامل)</option>
+                                <option value="كورس اللغة الألمانية">كورس اللغة الألمانية (500ج شامل)</option>
+                                <option value="كورس اللغة الفرنسية">كورس اللغة الفرنسية (500ج شامل)</option>
+                                <option value="كورس اللغة الإسبانية">كورس اللغة الإسبانية (500ج شامل)</option>
+                                <option value="كورس اللغة الإيطالية">كورس اللغة الإيطالية (500ج شامل)</option>
+                                <option value="كورس اللغة الروسية">كورس اللغة الروسية (500ج شامل)</option>
+                                <option value="كورس اللغة التركية">كورس اللغة التركية (500ج شامل)</option>
+                                <option value="كورس اللغة التشيكية">كورس اللغة التشيكية (500ج شامل)</option>
+                                <option value="كورس اللغة البولندية">كورس اللغة البولندية (500ج شامل)</option>
+                                <option value="كورس اللغة اليونانية">كورس اللغة اليونانية (500ج شامل)</option>
+                                <option value="كورس اللغة العبرية">كورس اللغة العبرية (500ج شامل)</option>
+                                <option value="كورس اللغة الفارسية">كورس اللغة الفارسية (500ج شامل)</option>
+                                <option value="كورس اللغة التايلاندية">كورس اللغة التايلاندية (500ج شامل)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold mb-2 text-slate-300">طريقة الحضور المفضلة:</label>
+                        <select name="attendance" class="w-full bg-slate-900/90 border border-brand-border rounded-xl px-4 py-3.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-orange transition" required>
+                            <option value="حضور أونلاين (Online)">حضور أونلاين (Online)</option>
+                            <option value="حضور أوفلاين في المقر (Offline)">حضور أوفلاين في المقر (Offline)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold mb-2 text-slate-300">الاسم ثلاثي:</label>
+                        <input type="text" name="name" placeholder="أحمد محمد علي" class="w-full bg-slate-900/90 border border-brand-border rounded-xl px-4 py-3.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-orange transition" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-2 text-slate-300">رقم الهاتف (واتساب):</label>
+                        <input type="tel" name="phone" placeholder="01012345678" class="w-full bg-slate-900/90 border border-brand-border rounded-xl px-4 py-3.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-orange transition" required>
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs sm:text-sm font-bold mb-1.5 text-gray-200">الاسم ثلاثي:</label>
-                    <input type="text" name="name" placeholder="أحمد محمد علي" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-orange transition" required>
+                    <label class="block text-xs font-bold mb-2 text-slate-300">البريد الإلكتروني:</label>
+                    <input type="email" name="email" placeholder="example@gmail.com" class="w-full bg-slate-900/90 border border-brand-border rounded-xl px-4 py-3.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-orange transition" required>
                 </div>
 
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold mb-1.5 text-gray-200">رقم الهاتف (واتساب):</label>
-                    <input type="tel" name="phone" placeholder="01012345678" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-orange transition" required>
-                </div>
-
-                <div>
-                    <label class="block text-xs sm:text-sm font-bold mb-1.5 text-gray-200">البريد الإلكتروني:</label>
-                    <input type="email" name="email" placeholder="example@gmail.com" class="w-full bg-brand-dark border border-brand-border rounded-xl px-3.5 py-3 text-xs sm:text-sm text-gray-200 focus:outline-none focus:border-brand-orange transition" required>
-                </div>
-
-                <button type="submit" class="w-full bg-gradient-to-r from-brand-orange to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-black py-3.5 rounded-xl text-base shadow-xl shadow-orange-500/25 transition active:scale-95 mt-2">
-                    تأكيد الحجز والإرسال 🚀
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-orange to-brand-accent hover:shadow-xl hover:shadow-brand-orange/30 text-white font-black py-4 rounded-xl text-sm sm:text-base transition duration-300 active:scale-95">
+                    تأكيد الحجز والتسجيل المباشر 🚀
                 </button>
             </form>
         </div>
     </section>
 
-    <!-- Smart Floating WhatsApp Button (Icon on mobile, Full Button on Desktop) -->
-    <a href="https://wa.me/?text=%D8%A3%D9%87%D9%84%D8%A3%D9%8B%20CodeForge%20%D8%AD%D8%A7%D8%A2%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF" 
-       target="_blank" 
-       class="fixed bottom-5 left-5 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full font-bold shadow-2xl shadow-emerald-500/40 flex items-center gap-2.5 z-50 transition hover:scale-105">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/" target="_blank" class="fixed bottom-6 left-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-4 sm:px-5 sm:py-3.5 rounded-full font-bold shadow-2xl flex items-center gap-2.5 transition duration-300 hover:scale-105">
         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-        <span class="hidden sm:inline text-sm">تحدث معنا واتساب</span>
+        <span class="hidden sm:inline text-xs font-bold">تحدث معنا مباشرة</span>
     </a>
 
     <!-- Footer -->
-    <footer class="border-t border-brand-border text-center py-6 text-gray-500 text-xs">
+    <footer class="border-t border-slate-800/80 text-center py-8 text-slate-500 text-xs">
         <p>&copy; 2026 CodeForge Academy. جميع الحقوق محفوظة.</p>
     </footer>
 
+    <!-- Filter & Select Script -->
     <script>
-        function setCourse(name) {
-            document.getElementById('courseSelect').value = name;
+        function selectCourse(courseName) {
+            document.getElementById('courseSelect').value = courseName;
+        }
+
+        function filterCourses(category) {
+            const cards = document.querySelectorAll('.course-card');
+            const buttons = ['all', 'tech', 'cyber', 'lang'];
+
+            buttons.forEach(btn => {
+                const el = document.getElementById('tab-' + btn);
+                if (btn === category) {
+                    el.className = "px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition duration-300 bg-brand-orange text-white shadow-lg";
+                } else {
+                    el.className = "px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition duration-300 text-slate-400 hover:text-white";
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else if (card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         }
     </script>
 </body>
